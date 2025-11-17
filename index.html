@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>I'm Sorry ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #ffb3c6, #ffd6e0);
+            font-family: "Poppins", sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 80px;
+            background: white;
+            width: 65%;
+            padding: 40px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Heartbeat animation for the main title */
+        h1 {
+            font-size: 3em;
+            color: #ff4f70;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%   { transform: scale(1); }
+            25%  { transform: scale(1.15); }
+            40%  { transform: scale(0.95); }
+            60%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        /* Pulsing heart under the title */
+        #pulseHeart {
+            font-size: 4em;
+            margin-top: -10px;
+            animation: pulse 1.6s ease-in-out infinite;
+            color: #ff1e55;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        #typingText {
+            font-size: 1.4em;
+            margin-top: 10px;
+            color: #444;
+            min-height: 50px;
+        }
+
+        #emoji {
+            font-size: 3.2em;
+            margin-top: 15px;
+        }
+
+        .quote {
+            margin-top: 25px;
+            font-size: 1.3em;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            color: #ff3366;
+            font-size: 25px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150vh) scale(1.8); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://files.catbox.moe/8f9r1k.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <h1>I'm Really Sorry...</h1>
+        <div id="pulseHeart">❤️</div>
+
+        <!-- Typing text -->
+        <p id="typingText"></p>
+
+        <!-- Emoji -->
+        <div id="emoji">🥺</div>
+
+        <!-- Loving quote -->
+        <p class="quote">"Love is not about never hurting each other… it's about healing together every time we do."</p>
+    </div>
+
+    <script>
+        /* Typing Animation */
+        const message = "I didn’t mean to hurt you. You mean so much to me, and I hope you can forgive me. ❤️";
+        let i = 0;
+
+        function typeText() {
+            if (i < message.length) {
+                document.getElementById("typingText").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeText, 50);
+            }
+        }
+        typeText();
+
+        /* Rotating Emojis */
+        const emojiList = ["🥺", "😔", "🙏", "💗", "❤️", "🌹", "💞"];
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % emojiList.length;
+            document.getElementById("emoji").textContent = emojiList[index];
+        }, 900);
+
+        /* Floating Hearts Generator */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.textContent = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
+
